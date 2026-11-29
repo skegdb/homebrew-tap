@@ -1,58 +1,59 @@
-# skegdb Homebrew Tap
+<p align="center">
+  <a href="https://skegdb.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://skegdb.com/brand/skeg-logo-color.svg">
+      <img src="https://skegdb.com/brand/skeg-logo-black.svg" alt="Skeg" width="320">
+    </picture>
+  </a>
+</p>
 
-Homebrew formulae for [skeg](https://github.com/skegdb/skeg) (RAM-frugal
-vector + KV store for Personal AI inference) and its companion CLI / TUI.
+# Skeg Homebrew tap
+
+Install the Skeg server and command-line tools on macOS with Apple Silicon
+or on ARM64 Linux. The formulae install prebuilt release binaries.
+
+[Website](https://skegdb.com/) ·
+[Documentation](https://skegdb.com/docs/) ·
+[Server releases](https://github.com/skegdb/skeg/releases) ·
+[CLI releases](https://github.com/skegdb/skeg-cli/releases)
 
 ## Install
 
+Install the server:
+
 ```sh
-brew tap skegdb/tap
-brew install skeg            # server (skeg + skeg-resp3 binaries)
-brew install skeg-cli        # command-line tool
-brew install skeg-tui        # terminal UI (skeg-top)
+brew install skegdb/tap/skeg
+skeg --version
 ```
 
-Run as a background service:
+Install the CLI for building and inspecting stores:
+
+```sh
+brew install skegdb/tap/skeg-cli
+skeg-cli --version
+```
+
+For other platforms, see the [installation guide](https://skegdb.com/docs/install/).
+
+## Run the server as a service
+
+The Homebrew service starts Skeg with `--mode serve`. To start or stop it:
 
 ```sh
 brew services start skeg
+brew services stop skeg
 ```
 
-Logs land in `$(brew --prefix)/var/log/skeg.{log,err.log}`.
+The service writes standard output to `$(brew --prefix)/var/log/skeg.log` and
+standard error to `$(brew --prefix)/var/log/skeg.err.log`.
 
-## Available formulae
+## Upgrade
 
-| formula | binary | what |
-|---|---|---|
-| `skeg` | `skeg`, `skeg-resp3` | server (binary protocol + RESP3) |
-| `skeg-cli` | `skeg-cli` | offline index builder, inspector |
-| `skeg-tui` | `skeg-top` | live dashboard, VINDEX browser |
+```sh
+brew update
+brew upgrade skegdb/tap/skeg
+```
 
-## Platforms
+If you installed the CLI, upgrade it with `brew upgrade skegdb/tap/skeg-cli`.
 
-Pre-built binaries for aarch64 only:
-
-- macOS arm64 (M1/M2/M3)
-- Linux aarch64 (cloud ARM instances, DGX Spark)
-
-The SIMD distance kernels are NEON-only in v0.1; an AVX2 path for x86_64
-is on the roadmap. Until that lands, x86_64 users build from source and
-get the scalar fallback (slower than the published bench numbers). See
-the upstream [skeg](https://github.com/skegdb/skeg) repo for build
-instructions.
-
-## Updating
-
-Formulae are bumped automatically on every release by GitHub Actions in
-the upstream repos. The maintainer reviews and merges the bump PRs.
-
-## Reporting issues
-
-Formula bugs (install failures, service config, etc.): open an issue
-here. Upstream bugs (the binary itself): open on the relevant
-[`skegdb`](https://github.com/skegdb) repo.
-
-## License
-
-Tap repo content: Apache-2.0. Each binary keeps its own license (all
-Apache-2.0 at the moment).
+Report installation and service issues in the [tap issue tracker](https://github.com/skegdb/homebrew-tap/issues).
