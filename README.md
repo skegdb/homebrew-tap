@@ -35,9 +35,32 @@ skeg-cli --version
 
 For other platforms, see the [installation guide](https://skegdb.com/docs/install/).
 
-## Run the server as a service
+## Create or update a store
 
-The Homebrew service starts Skeg with `--mode serve`. To start or stop it:
+Run Skeg in read-write mode to create indexes, load vectors or update keys.
+This command uses a directory in your home folder and listens on loopback.
+
+```sh
+skeg --mode rw --data-dir "$HOME/skeg-data" --addr 127.0.0.1:6379
+```
+
+Use the [first search guide](https://skegdb.com/docs/learn/first-search/) to
+load vectors and search them. Press Ctrl+C to stop the server.
+
+## Serve an existing store in read-only mode
+
+Use `--mode serve` to read keys and search indexes in a prepared store.
+Skeg rejects writes, index creation and maintenance commands in this mode.
+Stop any process using the store before opening it with this command.
+
+```sh
+skeg --mode serve --data-dir "$HOME/skeg-data" --addr 127.0.0.1:6379
+```
+
+The Homebrew service also uses `--mode serve`. The formula supplies no data
+directory, so the default is `./data` relative to the service's working
+directory. Use the manual command above to choose the path explicitly. These
+commands start and stop the Homebrew service.
 
 ```sh
 brew services start skeg
