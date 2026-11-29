@@ -1,12 +1,10 @@
 class SkegCli < Formula
-  desc "Operator tools for skeg (build, inspect, stats)"
+  desc "Operator tools for Skeg: build, inspect, stats, auth and backup"
   homepage "https://github.com/skegdb/skeg-cli"
   version "0.1.1"
   license "Apache-2.0"
 
-  # aarch64 only. skeg-cli links skeg-vector, whose distance kernels are
-  # NEON; an x86_64 build would fall back to the scalar path and is not
-  # representative of the published benchmark numbers.
+  # The releases ship aarch64 archives only.
   depends_on arch: :arm64
 
   if OS.mac?
