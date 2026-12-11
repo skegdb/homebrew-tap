@@ -1,7 +1,7 @@
 class Skeg < Formula
   desc "RAM-frugal KV + vector store for Personal AI inference"
   homepage "https://github.com/skegdb/skeg"
-  version "0.8.0"
+  version "0.8.1"
   license "Apache-2.0"
 
   # aarch64 only. NEON SIMD path; x86_64 fallback is scalar and not
@@ -10,10 +10,10 @@ class Skeg < Formula
 
   if OS.mac?
     url "https://github.com/skegdb/skeg/releases/download/v#{version}/skeg-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "b1655d6a9b4db1110c28b87255d59547c6abd88564dd0555ca85828e62072df5"
+    sha256 "4f73eb3fe3882f1e0f2ad559487ac5934a596d47fd6f137b75634bef43e7cbc6"
   elsif OS.linux?
     url "https://github.com/skegdb/skeg/releases/download/v#{version}/skeg-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-    sha256 "4a4449a18533439bb838697582bc5db102b9fc54ca539debdd8033f03c5445d4"
+    sha256 "bc99ea17da2a9a8221ce1df97b2427dadd06df6c217888c6226995196e19f79d"
   end
 
   def install
